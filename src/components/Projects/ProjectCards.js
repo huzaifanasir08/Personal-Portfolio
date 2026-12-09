@@ -30,18 +30,20 @@ export function GithubButton({ href, ...rest }) {
 
 function ProjectCards(props) {
   return (
-    <div style={{ position: "relative" }}>
+    <div className="project-card-wrap">
       <Card className="project-card-view">
         {props.isOnDemand && <span className="project-tag">Prime</span>}
         <Card.Img
           variant="top"
           src={props.imgPath}
           alt={props.title}
-          className={props.previewUrl ? "project-card-screenshot" : undefined}
+          className={`project-card-img${props.previewUrl ? " project-card-screenshot" : ""}`}
         />
         <Card.Body className="project-card-body">
-          <Card.Title>{props.title}</Card.Title>
-          <Card.Text style={{ textAlign: "justify" }}>
+          <Card.Title className="project-card-title" title={props.title}>
+            {props.title}
+          </Card.Title>
+          <Card.Text className="project-card-text" title={props.description}>
             {props.description}
           </Card.Text>
 

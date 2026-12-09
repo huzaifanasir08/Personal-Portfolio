@@ -17,7 +17,7 @@ function Projects() {
         </p>
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
           {portfolioProjects.map((project) => (
-            <Col md={4} className="project-card" key={project.id}>
+            <Col md={6} lg={4} className="project-card" key={project.id}>
               <ProjectCard
                 imgPath={project.image}
                 isOnDemand={project.isOnDemand}

@@ -9,4 +9,5 @@ export const previews = {
   'talha-traders': lazy(() => import('./talha-traders/index.jsx')),
   'privacy-shield': lazy(() => import('./privacy-shield/index.jsx')),
   'mazher-land-records': lazy(() => import('./mazher-land-records/index.jsx')),
+  'smart-leatherdyebot': lazy(() => import('./smart-leatherdyebot/index.jsx')),
 };
