@@ -51,7 +51,14 @@
     padding-right: 17px !important;
 }
 }
-/* Cards: keep content stacked so the buttons sit at the bottom of every card. */
+/* ---------- Cards: every card has the same height ----------
+   The wrapper fills the column, the image has a fixed ratio, the title is one line,
+   the description is clamped to a fixed number of lines, and the button area always
+   has room for two rows of buttons. */
+.project-card-wrap {
+  position: relative;
+  height: 100%;
+}
 .project-card-view {
   display: flex;
   flex-direction: column;
@@ -60,26 +67,68 @@
   display: flex;
   flex-direction: column;
 }
-.project-card-body .card-text {
-  flex: 1;
-}
 
-/* Live-preview screenshots are 1280x800: show them at 16/10, top-aligned. */
-.project-card-screenshot {
+.project-card-img {
   aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+/* Live-preview screenshots are 1280x800: fill the frame, top-aligned. */
+.project-card-screenshot {
   object-fit: cover;
   object-position: top;
 }
 
+.project-card-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-card-text {
+  --project-card-lines: 5;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--project-card-lines);
+  line-clamp: var(--project-card-lines);
+  overflow: hidden;
+  height: calc(var(--project-card-lines) * 1.5em);
+}
+
+/* Buttons sit in a 2-column grid, so up to 4 buttons always take at most 2 rows.
+   An odd last button is centred on its own row. */
 .project-card-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   gap: 10px;
-  margin-top: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+  min-height: calc(2 * 38px + 10px + 14px);
 }
 .project-card-buttons .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+.project-card-buttons .btn svg {
+  flex-shrink: 0;
+}
+.project-card-buttons .btn:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 5px);
+}
+@media (max-width: 450px) {
+  .project-card-buttons .btn {
+    font-size: 0.85rem;
+  }
 }

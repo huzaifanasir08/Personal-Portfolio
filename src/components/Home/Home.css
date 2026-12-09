@@ -307,3 +307,21 @@
     font-size: 1rem !important;
   }
 }
+/* ---------- Latest projects (home) ---------- */
+.home-latest-projects {
+  padding-top: 40px !important;
+  padding-bottom: 30px !important;
+}
+.project-card.home-project-card {
+  padding: 30px 12px !important;
+}
+.home-latest-projects-cta {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 20px;
+}
+.home-latest-projects-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 30px;
+}

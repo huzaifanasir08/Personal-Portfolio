@@ -4,6 +4,7 @@ import progarmmer from "../../Assets/programmer.png";
 import Particle from "../Particle";
 import Home2 from "./Home2";
 import Services from "./Services";
+import LatestProjects from "./LatestProjects";
 import Type from "./Type";
 import "./Home.css";
 
@@ -80,6 +81,7 @@ function Home() {
         </Container>
       </Container>
       <Home2 />
+      <LatestProjects />
       <Services />
     </section>
   );

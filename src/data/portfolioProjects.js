@@ -14,6 +14,12 @@ export const gitLinks = {
   "talha-traders": "#",
   "privacy-shield": "#",
   "mazher-land-records": "#",
+  "smart-leatherdyebot": "https://github.com/huzaifanasir08/Smart-LeatherDyeBot-Frontend",
+};
+
+// Optional blog write-ups, shown as a "Details" button on the card.
+const blogLinks = {
+  "smart-leatherdyebot": "https://muhammad-huzaifanasir.blogspot.com/2025/11/smart-leatherdyebot.html",
 };
 
 export function gitLinkFor(id) {
@@ -29,23 +35,15 @@ const previewProjects = getProjects("en").map((project) => ({
   previewUrl: project.previewUrl,
   caseStudyUrl: `/project/${project.id}`,
   gitLink: gitLinkFor(project.id),
+  blogLink: blogLinks[project.id],
   isOnDemand: true,
 }));
 
-// Earlier projects, without a live preview.
+// Earlier projects, without a live preview. Set `hidden: true` to keep one out of the list.
 const otherProjects = [
   {
-    id: "smart-leatherdyebot",
-    title: "Smart LeatherDyeBot",
-    description:
-      "AI-based color matching system for leather dyeing, an intelligent solution that tackles the long-standing headache of leather tanneries struggling with color accuracy for leather dye. It removes manual guesswork, cuts labor costs and time, and delivers faster, more precise results with superior accuracy.",
-    image: "https://huzaifanasir.pythonanywhere.com/static/assets/smartleatherdyebot.png",
-    blogLink: "https://muhammad-huzaifanasir.blogspot.com/2025/11/smart-leatherdyebot.html",
-    gitLink: "https://github.com/huzaifanasir08/Smart-LeatherDyeBot-Frontend",
-    isOnDemand: true,
-  },
-  {
     id: "inventory-management",
+    hidden: true,
     title: "Inventory Management",
     description:
       "A full-stack inventory management website designed to track, manage, and analyze stock levels in real time. It provides automated restocking alerts, sales tracking, and insightful reports to help businesses optimize operations, reduce waste, improve efficiency, and enhance decision-making with data-driven insights.",
@@ -56,6 +54,7 @@ const otherProjects = [
   },
   {
     id: "website-dynamic-content-scraper",
+    hidden: true,
     title: "Website Dynamic Content Scraper",
     description:
       "Designed to efficiently extract data from any website using Crawl4AI, a powerful web crawling tool. It supports dynamic content fetching, integrated celery for task management, and offers modular, user-friendly code. Ideal for developers seeking quick and customizable web scraping solutions.",
@@ -65,6 +64,7 @@ const otherProjects = [
   },
   {
     id: "rain-prediction-model",
+    hidden: true,
     title: "Rain Prediction Model",
     description:
       "A Prediction Model using machine learning and real-time weather data. Using a Random Forest Classifier to predict whether it will rain tomorrow based on historical weather data. The model is trained on the Australian weather dataset and considers key weather features like temperature, humidity, and wind speed.",
@@ -83,4 +83,4 @@ const otherProjects = [
   },
 ];
 
-export const portfolioProjects = [...previewProjects, ...otherProjects];
+export const portfolioProjects = [...previewProjects, ...otherProjects].filter((p) => !p.hidden);

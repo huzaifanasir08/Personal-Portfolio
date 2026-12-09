@@ -12,6 +12,7 @@ import buzzpulsePoster from './buzzpulse-poster.js';
 import talhaTraders from './talha-traders.js';
 import privacyShield from './privacy-shield.js';
 import mazherLandRecords from './mazher-land-records.js';
+import smartLeatherDyeBot from './smart-leatherdyebot.js';
 
 export const projectList = [
   tayznfit,
@@ -21,9 +22,11 @@ export const projectList = [
   talhaTraders,
   privacyShield,
   mazherLandRecords,
+  smartLeatherDyeBot,
 ];
 
 export const categories = {
+  ai: { en: 'AI & Machine Learning', ur: 'اے آئی و مشین لرننگ' },
   web: { en: 'Websites & Portfolios', ur: 'ویب سائٹس و پورٹ فولیو' },
   business: { en: 'Business Management', ur: 'بزنس مینجمنٹ' },
   inventory: { en: 'Inventory & POS', ur: 'انوینٹری و پی او ایس' },
