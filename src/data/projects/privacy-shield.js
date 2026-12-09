@@ -1,0 +1,92 @@
+// Case study: Privacy Shield (Chrome extension, Manifest V3).
+const project = {
+  id: 'privacy-shield',
+  year: '2026',
+  categoryKey: 'extension',
+  accent: '#14b8a6',
+  stack: [
+    'Chrome Extension (MV3)',
+    'JavaScript (ES2020)',
+    'Service Worker',
+    'chrome.storage API',
+    'MutationObserver + TreeWalker',
+    'CSS Custom Properties',
+    'Python + Playwright (E2E)',
+  ],
+  en: {
+    title: 'Privacy Shield',
+    tagline: 'Blur balances and private data on any website',
+    client: 'Product (in-house)',
+    platform: 'Chrome Extension (Manifest V3)',
+    summary: 'A Chrome extension that blurs money amounts and any element you pick, so you can share your screen without leaking balances or private data.',
+    overview: 'Privacy Shield is a lightweight Manifest V3 Chrome extension for developers, remote workers, SaaS presenters and streamers who share their screen. While a page loads, it finds money amounts in many currencies and wraps them in a blur. Users can also point at any element on a page to hide it, and that rule is saved for the website. A dark control popup sets blur strength, hover-to-reveal, a stealth tab mode, a per-site whitelist and custom regex patterns. Everything runs locally in chrome.storage, with no server or analytics.',
+    challenge: 'Screen shares, recorded demos and live streams often show things that should stay private: account balances, revenue, invoices and dashboard numbers. Hiding them by hand is slow and easy to forget, and modern single-page apps keep loading new numbers after the first paint, so one quick scan is not enough.',
+    solution: 'We built a content script that starts at document_start, injects CSS for each site\'s selectors before the page paints, and scans text nodes with a TreeWalker in idle-time chunks. A MutationObserver re-scans new or changed content in React, Vue and AJAX dashboards. A visual Inspect Mode works out a stable CSS selector for any clicked element, and Alt+Shift+B turns everything off or back on.',
+    impact: [
+      { label: 'Scan budget', value: '<16 ms', desc: 'Text scanning runs in idle-time chunks capped at one frame, so pages stay smooth.' },
+      { label: 'Currency filters', value: '10', desc: '$, €, £, ¥, Rs, PKR, ₹, USD, EUR and GBP, plus a custom regex for anything else.' },
+      { label: 'Instant toggle', value: 'Alt+Shift+B', desc: 'One hotkey switches protection on every tab, and the toolbar badge shows OFF.' },
+    ],
+    features: [
+      { title: 'Automatic amount blurring', desc: 'A regex finds prefix and suffix amounts such as "$ 1,200.00", "PKR1,200" and "100 USD" and blurs them. Inputs, code blocks and editable fields are skipped.' },
+      { title: 'Visual element picker', desc: 'Inspect Mode shows a teal highlight box and a live CSS selector tooltip. Click an element to blur it, and the rule is saved with a name you choose.' },
+      { title: 'Zero-flicker custom selectors', desc: 'Each site\'s selectors are added as CSS at document_start, so hidden elements never flash on screen. Each rule can be renamed, turned off or deleted.' },
+      { title: 'Single-page app support', desc: 'A debounced MutationObserver catches new rows and prices that change in place, without slowing the browser.' },
+      { title: 'Blur and hover controls', desc: 'A slider sets blur from 2 to 24 px. Hover-to-reveal briefly unblurs a value under the mouse.' },
+      { title: 'Stealth tab mode', desc: 'Changes the tab title to "Hidden tab" and the favicon to a shield, and keeps them that way when the app tries to change them back.' },
+      { title: 'Per-site whitelist', desc: 'Turn protection off for trusted domains, subdomains included, from the popup or the Whitelist tab.' },
+      { title: 'Private by design', desc: 'All scanning and settings stay in chrome.storage on your device. The extension makes no network requests.' },
+    ],
+    tags: ['Chrome Extension', 'Privacy', 'Screen Sharing', 'Manifest V3', 'JavaScript'],
+  },
+  ur: {
+    title: 'Privacy Shield',
+    tagline: 'کسی بھی ویب سائٹ پر بیلنس اور حساس معلومات دھندلی کریں',
+    client: 'Product (in-house)',
+    platform: 'Chrome Extension (Manifest V3)',
+    summary: 'ایک Chrome ایکسٹینشن جو رقم اور آپ کے چنے ہوئے حصے دھندلے کر دیتی ہے، تاکہ اسکرین شیئر کرتے وقت بیلنس یا نجی معلومات نظر نہ آئیں۔',
+    overview: 'Privacy Shield ایک ہلکی پھلکی Manifest V3 Chrome ایکسٹینشن ہے۔ یہ ڈویلپرز، ریموٹ کام کرنے والوں، پریزنٹیشن دینے والوں اور اسٹریمرز کے لیے بنی ہے جو اپنی اسکرین شیئر کرتے ہیں۔ صفحہ کھلتے ہی یہ مختلف کرنسیوں میں لکھی رقم تلاش کر کے دھندلی کر دیتی ہے۔ صارف صفحے کے کسی بھی حصے پر کلک کر کے اسے بھی چھپا سکتا ہے، اور یہ اصول اسی ویب سائٹ کے لیے محفوظ ہو جاتا ہے۔ ایک ڈارک پاپ اپ سے دھندلاہٹ کی شدت، ماؤس رکھنے پر دکھانا، اسٹیلتھ ٹیب، وائٹ لسٹ اور کسٹم ریگیکس سیٹ کیے جاتے ہیں۔ سب کچھ آپ کے کمپیوٹر پر ہی رہتا ہے، کوئی سرور یا ٹریکنگ نہیں۔',
+    challenge: 'اسکرین شیئر، ریکارڈ شدہ ڈیمو اور لائیو اسٹریم میں اکثر بینک بیلنس، آمدنی، انوائس اور Dashboard کے نمبر نظر آ جاتے ہیں۔ انہیں ہاتھ سے چھپانا مشکل ہے اور بھول جانا آسان۔ نئی ویب ایپس صفحہ کھلنے کے بعد بھی نئے نمبر لوڈ کرتی رہتی ہیں، اس لیے ایک بار چیک کرنا کافی نہیں۔',
+    solution: 'ہم نے ایسا اسکرپٹ بنایا جو صفحہ بننے سے پہلے ہی چلتا ہے اور ہر سائٹ کے سلیکٹرز کا CSS فوراً لگا دیتا ہے، تاکہ کچھ بھی ایک لمحے کو بھی نظر نہ آئے۔ متن کو چھوٹے حصوں میں فارغ وقت میں چیک کیا جاتا ہے، اور MutationObserver نئے یا بدلے ہوئے نمبر بھی پکڑتا ہے۔ Inspect Mode کسی بھی کلک کیے گئے حصے کا مستحکم سلیکٹر خود بناتا ہے، اور Alt+Shift+B سے سب کچھ ایک دم بند یا چالو ہو جاتا ہے۔',
+    impact: [
+      { label: 'اسکیننگ کی رفتار', value: '<16 ms', desc: 'متن کی جانچ ایک فریم سے کم وقت کے حصوں میں ہوتی ہے، اس لیے صفحہ سست نہیں ہوتا۔' },
+      { label: 'کرنسی فلٹرز', value: '10', desc: '$، €، £، ¥، Rs، PKR، ₹، USD، EUR اور GBP، اور باقی کے لیے کسٹم ریگیکس۔' },
+      { label: 'فوری بٹن', value: 'Alt+Shift+B', desc: 'ایک شارٹ کٹ سے تمام ٹیبز پر حفاظت بند یا چالو، اور آئیکن پر OFF نظر آتا ہے۔' },
+    ],
+    features: [
+      { title: 'رقم خودبخود دھندلی', desc: '"$ 1,200.00"، "PKR1,200" اور "100 USD" جیسی رقم پہچان کر دھندلی کرتا ہے۔ ان پٹ، کوڈ اور قابلِ ترمیم خانے چھوڑ دیے جاتے ہیں۔' },
+      { title: 'کلک کر کے چھپائیں', desc: 'Inspect Mode میں ہر حصے پر فیروزی فریم اور اس کا سلیکٹر نظر آتا ہے۔ کلک کریں تو وہ دھندلا ہو جاتا ہے اور آپ کے دیے گئے نام سے محفوظ ہو جاتا ہے۔' },
+      { title: 'بغیر جھلک کے سلیکٹرز', desc: 'ہر سائٹ کے سلیکٹرز صفحہ بننے سے پہلے لگ جاتے ہیں، اس لیے چھپی چیز ایک لمحے کو بھی نظر نہیں آتی۔ ہر اصول کا نام بدلا، بند یا ڈیلیٹ کیا جا سکتا ہے۔' },
+      { title: 'جدید ویب ایپس کے ساتھ', desc: 'MutationObserver نئی قطاریں اور بدلتی قیمتیں بھی پکڑتا ہے، براؤزر سست کیے بغیر۔' },
+      { title: 'دھندلاہٹ اور ہوور کنٹرول', desc: 'سلائیڈر سے 2 سے 24 px تک دھندلاہٹ۔ ماؤس رکھنے پر رقم تھوڑی دیر کے لیے دکھائی دیتی ہے۔' },
+      { title: 'اسٹیلتھ ٹیب', desc: 'ٹیب کا نام "Hidden tab" اور آئیکن شیلڈ میں بدل دیتا ہے، اور ویب سائٹ کے بدلنے پر بھی ویسا ہی رکھتا ہے۔' },
+      { title: 'سائٹ وائٹ لسٹ', desc: 'بھروسے کی ویب سائٹس (سب ڈومینز سمیت) پر حفاظت بند کریں، پاپ اپ یا Whitelist ٹیب سے۔' },
+      { title: 'مکمل پرائیویسی', desc: 'ساری جانچ اور سیٹنگز آپ کے کمپیوٹر کے chrome.storage میں رہتی ہیں۔ کوئی نیٹ ورک ریکویسٹ نہیں۔' },
+    ],
+    tags: ['Chrome Extension', 'پرائیویسی', 'اسکرین شیئرنگ', 'Manifest V3', 'JavaScript'],
+  },
+  pages: [
+    {
+      path: '',
+      en: { name: 'Live demo', desc: 'A demo finance dashboard with the shield on. Open the toolbar icon to use the real popup: toggles, blur slider, stealth tab and currency chips change the page instantly, and Alt+Shift+B turns it all off.' },
+      ur: { name: 'لائیو ڈیمو', desc: 'ایک ڈیمو فنانس Dashboard جس پر شیلڈ چالو ہے۔ ٹول بار کا آئیکن کھولیں: ٹوگل، سلائیڈر، اسٹیلتھ ٹیب اور کرنسی چپس صفحہ فوراً بدل دیتے ہیں، اور Alt+Shift+B سب بند کر دیتا ہے۔' },
+    },
+    {
+      path: 'inspect',
+      en: { name: 'Inspect Mode', desc: 'The visual element picker: a teal box follows your mouse with a live CSS selector. Click any element to blur it and save it as a named rule.' },
+      ur: { name: 'Inspect Mode', desc: 'بصری سلیکٹر: فیروزی فریم ماؤس کے ساتھ چلتا ہے اور سلیکٹر دکھاتا ہے۔ کسی بھی حصے پر کلک کر کے اسے دھندلا کریں اور نام سے محفوظ کریں۔' },
+    },
+    {
+      path: 'popup',
+      en: { name: 'Control popup', desc: 'The 380×520 extension popup with Shield, Selectors, Currencies and Whitelist tabs, all working with demo data.' },
+      ur: { name: 'کنٹرول پاپ اپ', desc: 'ایکسٹینشن کا پاپ اپ جس میں Shield، Selectors، Currencies اور Whitelist ٹیبز ہیں، سب ڈیمو ڈیٹا کے ساتھ کام کرتے ہیں۔' },
+    },
+    {
+      path: 'before-after',
+      en: { name: 'Before / after', desc: 'The same dashboard side by side, unprotected and protected, showing exactly what viewers of a screen share would see.' },
+      ur: { name: 'پہلے / بعد', desc: 'ایک ہی Dashboard ساتھ ساتھ، بغیر حفاظت اور حفاظت کے ساتھ، تاکہ دیکھ سکیں کہ اسکرین شیئر میں دوسروں کو کیا نظر آتا ہے۔' },
+    },
+  ],
+};
+
+export default project;
