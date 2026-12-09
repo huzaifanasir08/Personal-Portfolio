@@ -51,3 +51,35 @@
     padding-right: 17px !important;
 }
 }
+/* Cards: keep content stacked so the buttons sit at the bottom of every card. */
+.project-card-view {
+  display: flex;
+  flex-direction: column;
+}
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+}
+.project-card-body .card-text {
+  flex: 1;
+}
+
+/* Live-preview screenshots are 1280x800: show them at 16/10, top-aligned. */
+.project-card-screenshot {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+}
+
+.project-card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.project-card-buttons .btn {
+  display: inline-flex;
+  align-items: center;
+}
